@@ -4,16 +4,16 @@ cd "$(dirname "$0")"
 if (( EUID != 0 )); then exec sudo bash ./install.sh; fi
 apt-get update
 apt-get install -y python3-venv ffmpeg
-python3 -c 'import sys; assert sys.version_info >= (3,11), "Python 3.11+ required"'
+python3 -c 'import sys; assert sys.version_info >= (3,10), "Python 3.10+ required"'
 dir=/opt/spotplayer-bot
 install -d -m 755 "$dir"
 python3 -m venv "$dir/venv"
 "$dir/venv/bin/pip" install -r requirements.txt
 "$dir/venv/bin/python" -m unittest
 if [[ ! -s /etc/spotplayer-bot.env ]]; then
-    read -rsp 'BotFather token: ' token </dev/tty
+    read -rsp 'BotFather token (hidden, paste then press Enter): ' token </dev/tty
     echo
-    [[ $token =~ ^[0-9]+:[a-zA-Z0-9_-]+$ ]] || exit 1
+    [[ $token =~ ^[0-9]+:[a-zA-Z0-9_-]+$ ]] || { echo "Invalid bot token" >&2; exit 1; }
     (umask 077; printf 'BOT_TOKEN=%s\n' "$token" >/etc/spotplayer-bot.env)
 fi
 install -m 644 main.py "$dir/main.py"

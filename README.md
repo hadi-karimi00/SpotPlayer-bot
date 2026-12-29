@@ -2,7 +2,7 @@
 
 برای ویدیوهای معمولی بدون حفاظت با کدک سازگار با MP4. فایل‌های قفل‌شده و دیتابیس SpotPlayer پشتیبانی نمی‌شوند. FFmpeg با stream copy اجرا می‌شود و مرحلهٔ بررسی مجزای خروجی ندارد.
 
-## راه‌اندازی روی لینوکس با Python 3.11 یا جدیدتر و FFmpeg به‌روز
+## راه‌اندازی روی لینوکس با Python 3.10 یا جدیدتر و FFmpeg به‌روز
 
 در پوشه پروژه در Bash اجرا کنید. توکن BotFather را در ورودی مخفی وارد کنید.
 
@@ -22,10 +22,10 @@ python main.py
 
 دکمهٔ مدیریت مخصوص 6075131517 برای آمار و توقف یا بازگشایی نشست‌های جدید است. وضعیت و آمار با راه‌اندازی مجدد پاک می‌شوند. نشست غیرفعال پس از حدود ۳۰ دقیقه حذف می‌شود. فایل‌های موقت پس از پردازش حذف می‌شوند. پیام‌ها و فایل‌های داخل تلگرام باقی می‌مانند. برای میزبانی عمومی ربات را در محیط ایزوله و بدون دسترسی به فایل‌های شخصی اجرا کنید.
 
-## نصب سریع روی Ubuntu 24.04 یا Debian 12 با systemd
+## نصب سریع روی Ubuntu 22.04، Ubuntu 24.04 یا Debian 12 با systemd
 
 ```bash
-sudo apt-get update && sudo apt-get install -y git && git clone https://github.com/hadi-karimi00/SpotPlayer-bot.git && sudo bash SpotPlayer-bot/install.sh
+sudo apt-get update && sudo apt-get install -y git && if [ -d SpotPlayer-bot/.git ]; then git -C SpotPlayer-bot pull --ff-only; else git clone https://github.com/hadi-karimi00/SpotPlayer-bot.git; fi && sudo bash SpotPlayer-bot/install.sh
 ```
 
 توکن هنگام نصب مخفیانه دریافت می‌شود. برای تغییر توکن یا افزودن EMOJI_ID فایل تنظیمات را ویرایش و سرویس را راه‌اندازی مجدد کنید.

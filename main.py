@@ -1,4 +1,5 @@
 import asyncio
+import sys
 import csv
 import io
 import os
@@ -14,6 +15,11 @@ from aiogram import Bot, Dispatcher, F
 from aiogram.client.default import DefaultBotProperties
 from aiogram.exceptions import TelegramBadRequest, TelegramAPIError
 from aiogram.types import CallbackQuery, FSInputFile, InlineKeyboardButton, InlineKeyboardMarkup, Message
+
+if sys.version_info < (3, 11):
+    from async_timeout import timeout
+else:
+    from asyncio import timeout
 
 ADMIN = 6075131517
 dp = Dispatcher()
@@ -107,7 +113,7 @@ async def deliver(m, s):
             title = Path(s.titles.get(name) or name).name[:120]
             output = Path(title).stem + ".mp4"
             try:
-                async with slots, asyncio.timeout(240):
+                async with slots, timeout(240):
                     with tempfile.TemporaryDirectory() as folder:
                         src, dst = Path(folder, "input"), Path(folder, "out.mp4")
                         await m.bot.download(fid, destination=src)
@@ -116,7 +122,7 @@ async def deliver(m, s):
                                                 caption=f"✅ {i}/{len(s.files)} • {escape(output)}")
                 success += 1
                 stats["ok"] += 1
-            except (TelegramAPIError, OSError, ValueError, TimeoutError):
+            except (TelegramAPIError, OSError, ValueError, asyncio.TimeoutError):
                 stats["failed"] += 1
     finally:
         total = len(s.files)
@@ -190,7 +196,7 @@ async def receive(m: Message):
             if next(rows, []) != ["filename", "title"]:
                 raise ValueError
             s.titles = {name: title for name, title in rows}
-        except (ValueError, csv.Error, TelegramAPIError, TimeoutError, OSError):
+        except (ValueError, csv.Error, TelegramAPIError, asyncio.TimeoutError, OSError):
             s.stage = "names"
             return await show(s, "جدول خوانده نشد. سطر اول باید filename,title باشد.")
         if sessions.get(uid) is s:
